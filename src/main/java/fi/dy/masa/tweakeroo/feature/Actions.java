@@ -32,6 +32,23 @@ import fi.dy.masa.tweakeroo.gui.ConfigScreen;
 import fi.dy.masa.tweakeroo.util.InventoryUtils;
 import fi.dy.masa.tweakeroo.util.MiscUtils;
 import fi.dy.masa.tweakeroo.util.PlacementRestrictionMode;
+import fi.dy.masa.tweakeroo.tweaks.MiscTweaks;
+
+
+import net.minecraft.inventory.Slot;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.ClickType;
+
+
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.entity.player.EntityPlayer;
+import java.util.List;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import fi.dy.masa.tweakeroo.util.DropAllMode;
+
+
+
 
 public class Actions
 {
@@ -60,6 +77,9 @@ public class Actions
     public static final NamedAction TOGGLE_SKIP_ALL_RENDERING               = register("toggleSkipAllRendering", (ctx) -> toggleSkipAllRendering());
     public static final NamedAction TOGGLE_SKIP_WORLD_RENDERING             = register("toggleSkipWorldRendering", Actions::toggleSkipWorldRendering);
     public static final NamedAction TOOL_PICK                               = register("toolPick", (ctx) -> toolPick());
+    public static final NamedAction DROP_ALL                               = register("dropAll", (ctx) -> dropAll(ctx));
+
+
 
     public static void init()
     {
@@ -304,6 +324,34 @@ public class Actions
         else
         {
             MiscUtils.onZoomDeactivated();
+        }
+
+        return ActionResult.SUCCESS;
+    }
+
+    public static ActionResult dropAll(ActionContext ctx)
+    {
+        EntityPlayer player = ctx.getPlayer();
+
+        if (player != null) {
+            Container inventory = player.inventoryContainer;
+
+            List<Slot> slots = inventory.inventorySlots;
+
+            for (int i = 0; i < slots.size(); i++) {
+                Slot slot = slots.get(i);
+                ItemStack stack = slot.getStack();
+                Item item = stack.getItem();
+                if (MiscTweaks.shouldDrop(item)) {
+                    if (Configs.Generic.DROP_ALL_MODE.getValue() == DropAllMode.ALL) {
+                        fi.dy.masa.malilib.util.inventory.InventoryUtils.clickSlot(inventory, slot, 1, ClickType.THROW);
+                    } else {
+                        while (stack.getCount() > 1) {
+                            fi.dy.masa.malilib.util.inventory.InventoryUtils.clickSlot(inventory, slot, 0, ClickType.THROW);
+                        }
+                    }
+                }
+            }
         }
 
         return ActionResult.SUCCESS;

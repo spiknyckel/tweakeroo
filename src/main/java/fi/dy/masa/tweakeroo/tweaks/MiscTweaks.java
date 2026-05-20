@@ -31,6 +31,8 @@ public class MiscTweaks
 {
     private static final UsageRestriction<Item> ITEM_GLINT_RESTRICTION = new UsageRestriction<>();
     private static final UsageRestriction<Potion> POTION_RESTRICTION = new UsageRestriction<>();
+    private static final UsageRestriction<Item> DROP_ALL_RESTRICTION = new UsageRestriction<>();
+
     private static final UsageRestriction<ResourceLocation> SOUND_RESTRICTION = new UsageRestriction<>((rl) -> {
         SoundEvent soundEvent = SoundEvent.REGISTRY.getObject(rl);
          if (soundEvent != null && soundEvent.getSoundName() != null)
@@ -139,6 +141,10 @@ public class MiscTweaks
         return DisableToggle.DISABLE_SOUNDS_LIST.getBooleanValue() && SOUND_RESTRICTION.isAllowed(sound.getSoundLocation()) == false;
     }
 
+    public static boolean shouldDrop(Item item) {
+        return DROP_ALL_RESTRICTION.isAllowed(item);
+    }
+
     @Nullable
     public static FlatLayerInfo[] parseBlockString(String blockString)
     {
@@ -158,5 +164,10 @@ public class MiscTweaks
     public static void updateSoundRestrictionLists(BlackWhiteList<ResourceLocation> list)
     {
         SOUND_RESTRICTION.setListContents(list);
+    }
+
+    public static void updateDropAllRestrictionLists(BlackWhiteList<Item> list)
+    {
+        DROP_ALL_RESTRICTION.setListContents(list);
     }
 }

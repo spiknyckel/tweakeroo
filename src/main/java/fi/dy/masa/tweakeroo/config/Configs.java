@@ -36,6 +36,8 @@ import fi.dy.masa.malilib.util.restriction.UsageRestriction.ListType;
 import fi.dy.masa.tweakeroo.Reference;
 import fi.dy.masa.tweakeroo.util.PlacementRestrictionMode;
 import fi.dy.masa.tweakeroo.util.SnapAimMode;
+import fi.dy.masa.tweakeroo.util.DropAllMode;
+
 
 public class Configs
 {
@@ -121,6 +123,8 @@ public class Configs
         public static final OptionListConfig<HudAlignment>              HOTBAR_SWAP_OVERLAY_ALIGNMENT   = new OptionListConfig<>("hotbarSwapOverlayAlignment", HudAlignment.BOTTOM_RIGHT, HudAlignment.VALUES);
         public static final OptionListConfig<PlacementRestrictionMode>  PLACEMENT_RESTRICTION_MODE      = new OptionListConfig<>("placementRestrictionMode", PlacementRestrictionMode.FACE, PlacementRestrictionMode.VALUES);
         public static final OptionListConfig<SnapAimMode>               SNAP_AIM_MODE                   = new OptionListConfig<>("snapAimMode", SnapAimMode.YAW, SnapAimMode.VALUES);
+        public static final OptionListConfig<DropAllMode>               DROP_ALL_MODE                   = new OptionListConfig<>("dropAllMode", DropAllMode.ALL, DropAllMode.VALUES);
+
 
         public static final ImmutableList<ConfigOption<?>> OPTIONS = ImmutableList.of(
                 AFTER_CLICKER_CLICK_COUNT,
@@ -198,7 +202,8 @@ public class Configs
                 STRUCTURE_BLOCK_MAX_SIZE,
                 WORLD_LIST_DATE_FORMAT,
                 ZOOM_ADJUST_MOUSE_SENSITIVITY,
-                ZOOM_FOV
+                ZOOM_FOV,
+                DROP_ALL_MODE
         );
 
         public static final List<Hotkey> HOTKEY_LIST = ImmutableList.of(
@@ -226,6 +231,7 @@ public class Configs
         public static final EquipmentSlotListConfig SWAP_BROKEN_TOOLS_SLOTS     = EquipmentSlotListConfig.create("swapBrokenToolsSlots", ImmutableList.of(EntityEquipmentSlot.MAINHAND, EntityEquipmentSlot.OFFHAND), ImmutableList.of(EntityEquipmentSlot.MAINHAND, EntityEquipmentSlot.OFFHAND));
         public static final ItemListConfig          UNSTACKING_ITEMS            = new ItemListConfig("unstackingItems", ImmutableList.of(Items.BUCKET, Items.GLASS_BOTTLE));
 
+        public static final BlackWhiteListConfig<Item>              DROP_ALL_ITEM_LIST        = new BlackWhiteListConfig<>("dropAllItemList", BlackWhiteList.itemNames(ListType.BLACKLIST, ImmutableList.of(), ImmutableList.of()));
         public static final BlackWhiteListConfig<Item>              FAST_PLACEMENT_ITEM_LIST        = new BlackWhiteListConfig<>("fastPlacementItemList", BlackWhiteList.itemNames(ListType.BLACKLIST, ImmutableList.of("minecraft:ender_chest", "minecraft:white_shulker_box"), ImmutableList.of()));
         public static final BlackWhiteListConfig<Block>             FAST_RIGHT_CLICK_BLOCK_LIST     = new BlackWhiteListConfig<>("fastRightClickBlockList", BlackWhiteList.blocks(ListType.BLACKLIST, ImmutableList.of(Blocks.CHEST, Blocks.ENDER_CHEST, Blocks.TRAPPED_CHEST, Blocks.WHITE_SHULKER_BOX), ImmutableList.of()));
         public static final BlackWhiteListConfig<Item>              FAST_RIGHT_CLICK_ITEM_LIST      = new BlackWhiteListConfig<>("fastRightClickItemList", BlackWhiteList.items(ListType.BLACKLIST, ImmutableList.of(Items.FIREWORKS), ImmutableList.of(Items.BUCKET, Items.WATER_BUCKET, Items.LAVA_BUCKET, Items.GLASS_BOTTLE)));
@@ -243,7 +249,8 @@ public class Configs
                 REPAIR_MODE_SLOTS,
                 SOUND_DISABLE_LIST,
                 SWAP_BROKEN_TOOLS_SLOTS,
-                UNSTACKING_ITEMS
+                UNSTACKING_ITEMS,
+                DROP_ALL_ITEM_LIST
         );
 
         public static List<ResourceLocation> getSortedSoundNamesList()

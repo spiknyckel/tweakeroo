@@ -88,6 +88,9 @@ public class Callbacks
         Configs.Lists.SOUND_DISABLE_LIST.setValueLoadCallback(MiscTweaks::updateSoundRestrictionLists);
         Configs.Lists.SOUND_DISABLE_LIST.setValueChangeCallback((newValue, oldValue) -> MiscTweaks.updateSoundRestrictionLists(newValue));
 
+        Configs.Lists.DROP_ALL_ITEM_LIST.setValueLoadCallback(MiscTweaks::updateDropAllRestrictionLists);
+        Configs.Lists.DROP_ALL_ITEM_LIST.setValueChangeCallback((newValue, oldValue) -> MiscTweaks.updateDropAllRestrictionLists(newValue));
+
         FeatureToggle.TWEAK_FAST_BLOCK_PLACEMENT.getBooleanConfig().setValueChangeCallback((newValue, oldValue) -> {
             if (Configs.Generic.PLACEMENT_RESTRICTION_TIED_TO_FAST.getBooleanValue())
             {
@@ -130,6 +133,7 @@ public class Callbacks
         Hotkeys.RELOAD_LANGUAGE_PACKS.createCallbackForAction(Actions.RELOAD_LANGUAGE_PACKS);
         Hotkeys.TOGGLE_GRAB_CURSOR.createCallbackForAction(Actions.TOGGLE_GRAB_CURSOR);
         Hotkeys.TOOL_PICK.createCallbackForAction(Actions.TOOL_PICK);
+        Hotkeys.DROP_ALL.createCallbackForAction(Actions.DROP_ALL);
         Hotkeys.ZOOM_ACTIVATE.setHotkeyCallback(AdjustableValueHotkeyCallback.createClamped(null, Configs.Generic.ZOOM_FOV, () -> BaseScreen.isCtrlDown() ? 5.0 : 1.0)
                                                     .setHotkeyCallback((a, k) -> Actions.zoomActivate(a == KeyAction.PRESS))
                                                     .setAdjustmentEnabledCondition(FeatureToggle.TWEAK_ZOOM::getBooleanValue)

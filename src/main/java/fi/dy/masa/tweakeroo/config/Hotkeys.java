@@ -52,6 +52,8 @@ public class Hotkeys
     public static final HotkeyConfig TOGGLE_GRAB_CURSOR                 = new HotkeyConfig("toggleGrabCursor",                  "");
     public static final HotkeyConfig TOOL_PICK                          = new HotkeyConfig("toolPick",                          "");
     public static final HotkeyConfig ZOOM_ACTIVATE                      = new HotkeyConfig("zoomActivate",                      "",         KeyBindSettings.INGAME_MODIFIER_BOTH.asBuilder().messageOutput(MessageOutput.CUSTOM_HOTBAR).build());
+    public static final HotkeyConfig DROP_ALL                      = new HotkeyConfig("dropAll",                      "");
+
 
     public static final List<HotkeyConfig> HOTKEY_LIST = ImmutableList.of(
             ACCURATE_BLOCK_PLACEMENT_INTO,
@@ -96,6 +98,7 @@ public class Hotkeys
             SKIP_WORLD_RENDERING,
             TOGGLE_GRAB_CURSOR,
             TOOL_PICK,
-            ZOOM_ACTIVATE
+            ZOOM_ACTIVATE,
+            DROP_ALL
     );
 }
